@@ -46,3 +46,8 @@ CREATE TABLE IF NOT EXISTS events (
   created_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE (restaurant_id, type, session_id)
 );
+
+-- The first restaurant, only when there are none. No sample reviews: real diners write those.
+INSERT INTO restaurants (name, cuisine, location)
+SELECT 'Ludhiana Burrito', 'Indian', 'Sector 32'
+WHERE NOT EXISTS (SELECT 1 FROM restaurants);

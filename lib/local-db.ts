@@ -40,7 +40,7 @@ export async function localDb(): Promise<Db> {
   // Mix the stars so the list does not read as five blocks.
   const pool = [27, 9, 6, 5, 10].flatMap((n, i) => Array<number>(n).fill(5 - i));
   const mixed = pool.map((_, i) => pool[(i * 23) % pool.length]);
-  await addReviews(await addRestaurant("Ludhiana Burrito", "Indian", "Sector 32"), mixed);
+  await addReviews(1, mixed); // Ludhiana Burrito, added by schema.sql
   await addReviews(await addRestaurant("Chaat Corner", "Street food", "Sector 17"), [5, 4]);
   if (process.env.LOCAL_DB === "test")
     for (let i = 0; i < 40; i++) await addReviews(await addRestaurant(`Test Kitchen ${i}`, "Test", "Test"), [5, 5, 4, 2, 1, 1]);
